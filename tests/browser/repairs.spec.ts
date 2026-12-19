@@ -32,8 +32,9 @@ test("unconnected member sees actionable error without approving repairs",async(
  await page.route("**/api/repositories",r=>r.fulfill({status:403,json:{error:"No repository installation is connected to this account."}}));
  await page.goto("/repairs");await expect(page.getByRole("alert").filter({hasText:"No repository installation"})).toContainText("No repository installation");await expect(page.getByRole("button",{name:"Propose repair",exact:true})).toBeDisabled();
 });
-test("GitHub sign-in UI retains the existing key path",async({page})=>{
- await page.goto("/sign-in");await expect(page.getByRole("link",{name:"Continue with GitHub"})).toHaveAttribute("href","/api/auth/github/start");await expect(page.getByLabel("Individual access key")).toBeVisible();
+test("GitHub sign-in hides the key form unless it is requested",async({page})=>{
+ await page.goto("/sign-in");await expect(page.getByRole("link",{name:"Continue with GitHub"})).toHaveAttribute("href","/api/auth/github/start");await expect(page.getByLabel("Individual access key")).toHaveCount(0);
+ await page.goto("/sign-in?key=1");await expect(page.getByRole("link",{name:"Continue with GitHub"})).toHaveAttribute("href","/api/auth/github/start");await expect(page.getByLabel("Individual access key")).toBeVisible();
 });
 
 test("reopens saved evidence after reload without repeating mutations",async({page})=>{

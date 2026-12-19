@@ -6,7 +6,7 @@ const access=JSON.parse(readFileSync('.private/local-runtime/access.json','utf8'
 test('real HTTP customer journey with local PostgreSQL and live public GitHub/OSV',async({page,browser})=>{
   const evidence:string[]=[];
   const health=await (await page.request.get('/api/health')).json();expect(health.publicDemo).toBe(false);
-  await page.goto('/sign-in');
+  await page.goto('/sign-in?key=1');
   await page.getByLabel('Individual access key').fill(access.first);
   await page.getByRole('button',{name:'Sign in',exact:true}).click();
   await expect(page).toHaveURL(/\/reports/);await expect(page.getByText('Sign in to save scans. Demos show dated evidence.',{exact:true})).toHaveCount(0);evidence.push('Actual local operator-key sign-in; not GitHub OAuth');
