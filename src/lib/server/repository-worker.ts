@@ -6,7 +6,7 @@ import {activeMembership} from './team-access';
 import {ApiError} from './http';
 import {githubMemberAllowed} from './github-session';
 
-async function requireJobOwner(query:Query,workspaceId:string,ownerId:string){
+export async function requireJobOwner(query:Query,workspaceId:string,ownerId:string){
   if(!ownerId.startsWith('github:'))return; // Legacy operator jobs retain their existing access path.
   const githubId=ownerId.slice(7);
   const [account]=await query('SELECT disabled FROM sc_github_accounts WHERE github_id=$1',[githubId]);

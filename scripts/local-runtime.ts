@@ -56,10 +56,11 @@ async function serve(){
   process.once('SIGINT',stop);process.once('SIGTERM',stop);child.once('exit',()=>controller.abort());
   const {database}=await import('../src/lib/server/db');
   const {runRepositoryJob}=await import('../src/lib/server/repository-worker');
+  const {runDueSchedule}=await import('../src/lib/server/scan-schedules');
   const {workerLoop}=await import('../src/lib/server/worker-loop');
   console.log(`Local app: ${origin}. Sequential scan worker enabled; billing and paid repair compute remain disabled.`);
   await workerLoop({signal:controller.signal,deadline:Date.now()+24*3600000,intervalMs:1000,maxCycles:86400,
-    run:async()=>{const result=await runRepositoryJob(database());if(result.processed)console.log(JSON.stringify(result));},
+    run:async()=>{try{const due=await runDueSchedule(database());if(due.processed)console.log(JSON.stringify(due));}catch{console.error('Local schedule check failed; it is retried next interval.');}const result=await runRepositoryJob(database());if(result.processed)console.log(JSON.stringify(result));},
     onError:()=>console.error('Local scan worker failed; saved jobs remain in PostgreSQL.')});
   stop();
 }

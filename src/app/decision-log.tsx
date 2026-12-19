@@ -1,4 +1,5 @@
 "use client";
+import {formatDateTime} from './components/presentation';
 import {Check as UiCheck,X as UiX,RefreshCw as UiRefreshCw} from 'lucide-react';
 
 import Toast from "./components/toast";
@@ -97,15 +98,9 @@ export default function DecisionLog({
             value={reason}
             maxLength={1000}
             onChange={(e) => setReason(e.target.value)}
-            style={{
-              display: "block",
-              width: "100%",
-              minHeight: 80,
-              margin: "12px 0",
-              padding: 12,
-            }}
+            className="decision-reason"
           />
-          <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
+          <div className="decision-actions">
             <button
               className="button"
               disabled={busy}
@@ -135,7 +130,7 @@ export default function DecisionLog({
               .map((d) => (
                 <li key={d.id}>
                   <strong>{d.action}</strong> ·{" "}
-                  {new Date(d.created_at).toLocaleString("en-GB")}
+                  {formatDateTime(d.created_at)}
                   <p>{d.reason || "No note provided."}</p>
                 </li>
               ))}

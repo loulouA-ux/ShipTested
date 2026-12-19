@@ -1,4 +1,5 @@
 'use client';
+import {formatDateTime} from '../components/presentation';
 import {clearReportMemory} from '../report-memory';
 import {Plus,Save} from 'lucide-react';
 import {Unplug as UiUnplug,UserPlus as UiUserPlus} from 'lucide-react';
@@ -26,6 +27,6 @@ export default function Team(){
     {invite&&<section className="panel scope"><p>Share this code privately. One use; expires in seven days.</p><label>Invitation code<input readOnly value={invite.token}/></label><button className="button" disabled={busy} onClick={()=>{void action({action:'revokeInvite',id:invite.id});}}><UiUnplug size={16} aria-hidden="true" className="action-icon"/>Revoke invitation</button></section>}
     <form onSubmit={e=>{e.preventDefault();const f=new FormData(e.currentTarget);void action({action:'accept',token:String(f.get('token')).trim()});}}><h2>Join a workspace</h2><label>Invitation code<input name="token" autoComplete="off" required pattern="[a-f0-9]{64}"/></label><button className="button" disabled={busy}><UiUserPlus size={16} aria-hidden="true" className="action-icon"/>Accept invitation</button></form>
     <RepositoryConnection key={"repositories:"+data.actor.workspaceId}/><AgentTokens key={data.actor.workspaceId}/>
-    <details className="panel scope"><summary>Workspace audit history</summary><ol>{data.events.map(e=><li key={e.sequence}>{new Date(e.created_at).toLocaleString()} · {e.actor_id} · {e.event_type.replaceAll('_',' ')} · {e.subject_id}</li>)}</ol></details>
+    <details className="panel scope"><summary>Workspace audit history</summary><ol>{data.events.map(e=><li key={e.sequence}>{formatDateTime(e.created_at)} · {e.actor_id} · {e.event_type.replaceAll('_',' ')} · {e.subject_id}</li>)}</ol></details>
     </>}</section></main></div></div>;
 }

@@ -1,0 +1,58 @@
+/* Polish layer, loaded last. Small shared refinements only; tokens and components live in the files above. */
+
+/* Sidebar groups: quiet labels that separate daily work from organisation and settings. */
+.nav-group{margin:20px 12px 6px;font-size:13px;font-weight:600;color:var(--muted)}
+
+/* Hover feedback only where a real pointer exists; colour and background only, never layout. */
+@media(hover:hover) and (pointer:fine){
+ .nav-link,.saved-report-row,.report-row,.text-button,.saved-repair-list button{transition:background-color var(--dur-quick) var(--ease-out),color var(--dur-quick) var(--ease-out)}
+ .saved-report-row:hover{background:var(--raised)}
+}
+body input:not([type="checkbox"]):not([type="radio"]),body select,body textarea{transition:border-color var(--dur-quick) var(--ease-out)}
+
+/* Review decision controls (previously inline styles). */
+.decision-reason{display:block;width:100%;min-height:80px;margin:12px 0}
+.decision-actions{display:flex;gap:12px;flex-wrap:wrap}
+
+/* Native progress and meter, drawn in the same language as the coverage segments. */
+progress.allowance-meter,li>meter{appearance:none;-webkit-appearance:none;-moz-appearance:none;block-size:8px;border:0;border-radius:999px;background:var(--seg-off);overflow:hidden}
+progress.allowance-meter{inline-size:100%;display:block;margin-top:12px}
+progress.allowance-meter::-webkit-progress-bar{background:var(--seg-off);border-radius:999px}
+progress.allowance-meter::-webkit-progress-value{background:var(--accent);border-radius:999px}
+progress.allowance-meter::-moz-progress-bar{background:var(--accent);border-radius:999px}
+li>meter{inline-size:min(180px,40%);flex:none}
+li>meter::-webkit-meter-bar{background:var(--seg-off);border:0;border-radius:999px;block-size:8px}
+li>meter::-webkit-meter-optimum-value,li>meter::-webkit-meter-suboptimum-value,li>meter::-webkit-meter-even-less-good-value{background:var(--low);border-radius:999px}
+li>meter::-moz-meter-bar{background:var(--low);border-radius:999px}
+li:has(>meter){justify-content:space-between}
+li:has(>meter)>span::first-letter{text-transform:uppercase}
+@media(forced-colors:active){progress.allowance-meter,li>meter{appearance:auto;-webkit-appearance:auto}}
+
+/* Numbers that are compared down a column line up. */
+.saved-report-row,.report-row,time{font-variant-numeric:tabular-nums}
+
+/* Reports: verdict counts that double as the filter. Desktop only; phones keep their chips. */
+.verdict-summary{display:none}
+@media(min-width:768px){
+ .verdict-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));flex:1 1 100%;order:-1;border:1px solid var(--card-line);border-radius:12px;background:var(--surface);overflow:hidden}
+ .verdict-summary button{display:grid;grid-template-columns:auto 1fr;gap:4px 8px;align-items:center;justify-items:start;padding:14px 18px;min-height:76px;border:0;border-inline-start:1px solid var(--line);border-radius:0;background:transparent;color:var(--body2);font-size:13px;text-align:start;transition:background-color var(--dur-quick) var(--ease-out)}
+ .verdict-summary button:first-child{border-inline-start:0}
+ .verdict-summary button strong{grid-column:1/-1;font:600 28px/1 var(--font-display),sans-serif;color:var(--text);font-variant-numeric:tabular-nums}
+ .verdict-summary button[data-verdict="Blocked"]:not([data-zero="true"]) svg{color:var(--hi-fg)}
+ .verdict-summary button[data-verdict="Needs review"]:not([data-zero="true"]) svg{color:var(--md-fg)}
+ .verdict-summary button[data-zero="true"] strong{color:var(--muted)}
+ .verdict-summary button[aria-pressed="true"]{background:var(--raised);box-shadow:inset 0 -2px 0 var(--accent)}
+ .verdict-summary button:active:not(:focus-visible){transform:none}
+}
+@media(min-width:768px) and (hover:hover) and (pointer:fine){.verdict-summary button:hover{background:var(--raised)}}
+
+/* Finding: what the match establishes, and what it does not. */
+.assurance{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin:20px 0;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.assurance>div{padding:16px 18px}
+.assurance>div+div{border-inline-start:1px solid var(--line)}
+.assurance h2{font:600 13px/1.4 var(--font-body),sans-serif;letter-spacing:0;color:var(--muted);margin:0 0 10px}
+.assurance ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.assurance li{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.5;color:var(--body2)}
+.assurance li svg{margin-top:3px;color:var(--muted)}
+.assurance div:first-child li svg{color:var(--accent)}
+@media(max-width:560px){.assurance>div+div{border-inline-start:0;border-top:1px solid var(--line)}}
