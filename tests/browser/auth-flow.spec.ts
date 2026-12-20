@@ -13,7 +13,7 @@ for(const width of [1440,390]){
 }
 test('access key returns to the intended page and rejects external return links',async({page})=>{
  await page.route('**/api/session',r=>r.fulfill({json:{actor:{id:'fixture-member'}}}));
- await page.goto('/sign-in?next=%2Frepairs');await page.getByLabel('Individual access key').fill('synthetic-key');await page.getByRole('button',{name:'Sign in',exact:true}).click();await expect(page).toHaveURL(/\/repairs$/);
+ await page.goto('/sign-in?key=1&next=%2Frepairs');await page.getByLabel('Individual access key').fill('synthetic-key');await page.getByRole('button',{name:'Sign in',exact:true}).click();await expect(page).toHaveURL(/\/repairs$/);
  await page.goto('/sign-in?next=https%3A%2F%2Fevil.example');await expect(page.getByRole('link',{name:'Continue with GitHub'})).toHaveAttribute('href','/api/auth/github/start');
 });
 test('failed sign-out preserves identity and successful retry shows confirmation',async({page})=>{

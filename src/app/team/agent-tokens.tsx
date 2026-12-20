@@ -1,4 +1,5 @@
 'use client';
+import {formatDate} from '../components/presentation';
 import {KeyRound as UiKeyRound,Copy as UiCopy,X as UiX,Unplug as UiUnplug} from 'lucide-react';
 
 import {useEffect,useState} from 'react';
@@ -17,7 +18,7 @@ export default function AgentTokens(){
       <button className="button" disabled={busy}><UiKeyRound size={16} aria-hidden="true" className="action-icon"/>Create token</button>
     </form>
     {secret&&<div className="panel scope"><p>Shown once. Save as SHIPTESTED_API_TOKEN in your secret manager; set SHIPTESTED_API_ORIGIN to this site’s origin. Never share, commit or screenshot the token.</p><label>New token<input type="password" readOnly value={secret} autoComplete="off"/></label><button className="button" onClick={()=>{void navigator.clipboard.writeText(secret).catch(()=>setError('Could not copy. Select the token field and copy privately.'));}}><UiCopy size={16} aria-hidden="true" className="action-icon"/>Copy token</button><button className="button" onClick={()=>setSecret('')}><UiX size={16} aria-hidden="true" className="action-icon"/>Dismiss</button></div>}
-    <ul>{tokens.map(t=><li key={t.id}><strong>{t.name}</strong> · {t.can_scan?'Scan and read':'Read only'} · {t.revoked_at?'Revoked':`Expires ${new Date(t.expires_at).toLocaleDateString()}`}{!t.revoked_at&&<button className="button" disabled={busy} onClick={()=>act('DELETE',{id:t.id})}><UiUnplug size={16} aria-hidden="true" className="action-icon"/>Revoke {t.name}</button>}</li>)}</ul>
+    <ul>{tokens.map(t=><li key={t.id}><strong>{t.name}</strong> · {t.can_scan?'Scan and read':'Read only'} · {t.revoked_at?'Revoked':`Expires ${formatDate(t.expires_at)}`}{!t.revoked_at&&<button className="button" disabled={busy} onClick={()=>act('DELETE',{id:t.id})}><UiUnplug size={16} aria-hidden="true" className="action-icon"/>Revoke {t.name}</button>}</li>)}</ul>
     {!tokens.length&&<p>No agent tokens yet.</p>}
   </section>;
 }

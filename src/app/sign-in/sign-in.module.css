@@ -1,0 +1,28 @@
+/* Sign-in: one calm panel, one obvious action, the key path kept visible but secondary. */
+.layout { display:grid; justify-items:center; align-content:start; gap:20px; padding:clamp(24px,8vh,96px) 20px 48px; min-height:calc(100dvh - 64px); }
+.card { width:100%; max-width:440px; padding:40px; background:var(--surface); border:1px solid var(--line); border-radius:16px; box-shadow:0 1px 2px var(--shadow-soft),0 16px 40px -24px var(--shadow-soft); }
+.card h1 { font-size:2rem; margin:0; }
+.lede { margin-top:10px; color:var(--body2); font-size:15px; line-height:1.55; }
+.message { margin-top:20px; padding:12px 14px; border-radius:10px; font-size:14px; line-height:1.5; background:var(--raised); border:1px solid var(--line); color:var(--text); }
+.message[data-tone="error"] { background:var(--hi-bg); border-color:var(--hi-line); }
+.github { display:flex; width:100%; justify-content:center; gap:4px; margin-top:28px; min-height:48px; font-size:15px; }
+.scope { display:flex; gap:10px; align-items:flex-start; margin-top:14px; color:var(--muted); font-size:13px; line-height:1.5; }
+.scope svg { margin-top:2px; color:var(--accent); }
+.divider { display:flex; align-items:center; gap:14px; margin:28px 0 20px; color:var(--muted); font-size:13px; }
+.divider::before,.divider::after { content:""; flex:1; height:1px; background:var(--line); }
+.keyForm label { display:block; font-size:14px; font-weight:600; }
+.keyRow { display:flex; gap:8px; margin-top:8px; }
+.keyRow input { flex:1; width:100%; transition:border-color var(--dur-quick) var(--ease-out),box-shadow var(--dur-quick) var(--ease-out); }
+.keyRow input:hover:not(:focus-visible) { border-color:var(--text); }
+.keyRow button { flex:none; }
+.hint { margin-top:8px; color:var(--muted); font-size:13px; line-height:1.5; }
+.fieldError { margin-top:8px; color:var(--hi-fg); font-size:14px; line-height:1.5; }
+.fieldError:empty { display:none; }
+.foot { color:var(--muted); font-size:14px; }
+@media(max-width:480px){
+ .layout { padding:20px 16px 40px; }
+ .card { padding:28px 22px; border-radius:14px; }
+ .card h1 { font-size:1.75rem; }
+ .keyRow { flex-direction:column; }
+ .keyRow button { width:100%; justify-content:center; }
+}

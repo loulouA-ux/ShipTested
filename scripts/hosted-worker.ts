@@ -3,6 +3,7 @@ import {database} from '../src/lib/server/db';
 import {publicDemo} from '../src/lib/server/public-demo';
 import {observeWorker} from '../src/lib/server/worker-telemetry';
 import {runRepositoryJob} from '../src/lib/server/repository-worker';
+import {runDueSchedule} from '../src/lib/server/scan-schedules';
 import {reconcileBilling,billingConfig} from '../src/lib/server/billing';
 import {workerLoop} from '../src/lib/server/worker-loop';
 async function main(){
@@ -20,6 +21,7 @@ async function main(){
    await q("INSERT INTO sc_scan_allowances(workspace_id,period_start,scan_limit) SELECT id,date_trunc('month',now() AT TIME ZONE 'UTC')::date,5 FROM sc_workspaces WHERE plan='free' ON CONFLICT DO NOTHING");
    // Keep billing available even if scanning fails in this cycle.
    let failed=false;
+   try{await runDueSchedule(q);}catch{failed=true;}
    try{await observeWorker(q,'scan',()=>runRepositoryJob(q));}catch{failed=true;}
    if(billing&&!controller.signal.aborted)try{await observeWorker(q,'billing',()=>reconcileBilling(q));}catch{failed=true;}
    if(failed)throw Error('Worker cycle failed.');

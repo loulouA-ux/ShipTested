@@ -3,7 +3,7 @@ import {LogOut as UiLogOut, LogIn, RefreshCw, UserRound} from 'lucide-react';
 import {usePathname} from 'next/navigation';
 import {signInHref} from '@/lib/auth-navigation';
 
-import {verdictLabel} from "./components/presentation";
+import {verdictLabel,formatDateTime} from "./components/presentation";
 import {clearReportMemory} from "./report-memory";
 import Link from "next/link";
 import styles from "./account-ux.module.css";
@@ -127,12 +127,11 @@ export default function MemberControls({
               value=""
               disabled={busy}
               onChange={(e) => void open(e.target.value)}
-              style={{ maxWidth: "100%", padding: 8 }}
             >
               <option value="">Choose a report ({scans.length})</option>
               {scans.map((s) => (
                 <option key={s.id} value={s.id}>
-                  {new Date(s.created_at).toLocaleString("en-GB")} · {verdictLabel(s.status as ScanReport["status"])||s.status}
+                  {formatDateTime(s.created_at)} · {verdictLabel(s.status as ScanReport["status"])||s.status}
                 </option>
               ))}
             </select></div>}

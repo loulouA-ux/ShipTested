@@ -61,3 +61,17 @@ An always-on cloud worker/scheduler is still an activation gate: select its runt
 ## Retrying a CLI submission
 
 `shiptested repo <GitHub URL> [--private] [--request-key UUID]` writes its request key to stderr before sending. If the response is lost, repeat the same repository/private flag with that same key; the server returns the existing job without reserving another scan. Use a fresh key only for an intentionally new scan. JSON stdout remains machine-readable. This option is built on the implementation branch and is not in the published 0.1.0 package.
+
+## Scan modes
+
+A repository scan can run once, on a schedule or continuously. Recurring modes are stored in `sc_scan_schedules` (migration `015_scan_schedules.sql`; run `npm run db:migrate` before first use) and managed through `GET/POST /api/scan-schedules` and `PATCH/DELETE /api/scan-schedules/{id}`.
+
+| Mode | Behaviour |
+| --- | --- |
+| Once | Existing behaviour: one job at the current default-branch commit. |
+| Scheduled | Queues a scan of the default-branch head every day or week, even when the commit is unchanged, so new advisories reach an old commit. |
+| Continuous | Checks the default-branch head about every 15 minutes and queues a scan only when it moved. This is polling, not a GitHub webhook. |
+
+The worker (`GET /api/internal/worker`, `scripts/hosted-worker.ts` and the local runtime) checks at most one due schedule per cycle before running the scan job, so real timing is bounded by how often the worker runs. A schedule only queues ordinary jobs: each one reserves a scan from the workspace allowance, and when none remain the schedule records `allowance_exhausted` and tries again at its next interval. A schedule pauses itself if its owner loses workspace access. Members can monitor up to 10 repositories each.
+
+Verified locally with `tests/scan-schedules.test.ts` against PGlite. Not yet exercised against the hosted database, a deployed worker or a private repository.

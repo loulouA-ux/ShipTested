@@ -28,7 +28,7 @@ test('identity survives history failure and can still sign out',async({page})=>{
 
 test('access-key sign in explains its purpose and retains error recovery',async({page})=>{
  await page.route('**/api/session',r=>r.fulfill({status:401,json:{error:'Access key not recognised. Check your individual key.'}}));
- await page.goto('/sign-in');
+ await page.goto('/sign-in?key=1');
  await expect(page.getByRole('link',{name:'Continue with GitHub'})).toBeVisible();
  await page.getByLabel('Individual access key').fill('synthetic-invalid-key');
  await page.getByRole('button',{name:'Sign in',exact:true}).click();

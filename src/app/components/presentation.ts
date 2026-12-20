@@ -3,6 +3,9 @@ export const plural=(n:number,word:string,many=word+'s')=>`${n} ${n===1?word:man
 export const verdictLabel=(status:ScanReport['status'])=>({'Blocked':'Blocked','Review required':'Needs review','Incomplete':'Incomplete','Checks passed':'Clear'}[status]);
 // Scanner 'review' represents uncertainty, not a documented low severity.
 export const severityLabel=(level:Finding['severity'])=>level==='review'?'Unrated':level==='high'?'High':level==='low'?'Low':'Medium';
+/** One date style for the whole workspace: 26 Oct 2026, 09:08 in the reader's time zone. */
+export const formatDateTime=(value:string|number|Date)=>new Date(value).toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+export const formatDate=(value:string|number|Date)=>new Date(value).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
 export const stateLabel=(state:Check['state'])=>state==='snapshot'?'Limited':state==='not-in-scope'?'Not in scope':state==='complete'?'Complete':'Incomplete';
 
 export const actionParts=(action:string)=>action.split(/(?<=[.!?])\s+(?=[A-Z])/);
