@@ -3,7 +3,8 @@
   "git": {
     "deploymentEnabled": {
       "codex/end-to-end-readiness": false,
-      "codex/approved-repair-merge": false
+      "codex/approved-repair-merge": false,
+      "claude/release-readiness": false
     }
   }
 }
